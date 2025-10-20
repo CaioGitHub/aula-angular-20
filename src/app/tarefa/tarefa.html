@@ -1,0 +1,8 @@
+<li [class.done]="tarefa.concluida">
+  <input
+    type="checkbox"
+    [checked]="tarefa.concluida"
+    (change)="alternarConclusao()">
+  {{ tarefa.titulo }}
+  <button (click)="removerTarefa()">🗑️</button>
+</li>

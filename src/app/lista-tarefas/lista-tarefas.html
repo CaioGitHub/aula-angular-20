@@ -1,0 +1,23 @@
+<div class="container">
+  <h2>📝 Lista de Tarefas</h2>
+
+  <div class="add">
+    <input
+      type="text"
+      placeholder="Nova tarefa..."
+      [value]="novaTarefa()"
+      (input)="novaTarefa.set($any($event.target).value)">
+    <button (click)="adicionarTarefa()">Adicionar</button>
+  </div>
+
+  <p><strong>Pendentes:</strong> {{ pendentes() }}</p>
+
+  <ul>
+    <app-tarefa
+      *ngFor="let tarefa of tarefas()"
+      [tarefa]="tarefa"
+      (remover)="removerTarefa($event)"
+      (alternar)="alternarConclusao($event)">
+    </app-tarefa>
+  </ul>
+</div>
